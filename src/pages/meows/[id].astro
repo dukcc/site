@@ -24,8 +24,6 @@ const targetIndex = posts
     .findIndex((indexedPost) => post.data.title === indexedPost.data.title);
 const previousItem = posts[targetIndex + 1];
 const nextItem = posts[targetIndex - 1];
-
-console.log("index", targetIndex);
 ---
 
 <Layout title={post.data.title}>

@@ -1,5 +1,4 @@
 <script lang="ts">
-    import { validate } from "astro/zod";
     import Knob from "./Knob.svelte";
     import { ce3Store } from "~/utils/ce3store";
 
