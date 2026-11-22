@@ -100,6 +100,33 @@ const links = [
 
     const unsubscribe = ce3Store.subscribe(updatePositions);
 
+    const handleCopyButton = document.querySelector(
+        "[data-copy-handle]",
+    ) as HTMLButtonElement;
+    const handleCopyButtonText = document.querySelector(
+        "#discordText",
+    ) as HTMLParagraphElement;
+
+    handleCopyButton.addEventListener("click", async () => {
+        const value =
+            handleCopyButton.dataset.copyHandle ||
+            handleCopyButton.textContent?.trim();
+
+        if (!value) {
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(value);
+            handleCopyButtonText.textContent = "COPIED!";
+            setTimeout(() => {
+                handleCopyButtonText.textContent = "DISCORD";
+            }, 1500);
+        } catch (error) {
+            console.error("Failed to copy handle", error);
+        }
+    });
+
     document.addEventListener("astro:before-swap", unsubscribe);
 </script>
 
@@ -117,7 +144,7 @@ const links = [
     <div class="size-83 bg-mic rounded-14 shadow-wow p-2.5">
         <div
             id="map"
-            class="rounded-sm w-full h-full overflow-clip relative bg-cover"
+            class="bg-black rounded-sm w-full h-full overflow-clip relative bg-cover"
         >
             {links.map((link) =>
                 link.href ? (
@@ -137,8 +164,20 @@ const links = [
                         <p class="font-titre text-poo">{link.label}</p>
                         <div class="size-3 rounded-full bg-poo"></div>
                     </a>
+                ) : link.id === "discord" ? (
+                    <button
+                        class="absolute w-fit h-fit flex flex-col items-center hover:brightness-125 duration-150 active:brightness-75"
+                        id={link.id}
+                        data-copy-handle="jcbdkc"
+                        aria-label="Copy Discord handle"
+                    >
+                        <p class="font-titre text-poo" id="discordText">
+                            {link.label}
+                        </p>
+                        <div class={`size-3 rounded-full bg-poo`}></div>
+                    </button>
                 ) : (
-                    <div class="absolute w-fit h-fit flex flex-col items-center">
+                    <div class="absolute w-fit h-fit flex flex-col items-center hover:brightness-125 duration-150">
                         <p
                             class={`font-titre ${link.id === "you" ? "text-mic" : "text-poo"}`}
                         >
