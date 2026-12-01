@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+import type { ComponentProps } from "astro/types";
+import "medium-zoom/dist/style.css";
+
+type Props = ComponentProps<typeof Image>;
+
+const { ...props } = Astro.props;
+---
+
+<zoomable-image>
+    <Image width={512} height={512} {...props} />
+</zoomable-image>
+
+<script>
+    import mediumZoom, { type Zoom } from "medium-zoom/dist/pure";
+
+    class ZoomableImage extends HTMLElement {
+        #zoom: Zoom | undefined;
+
+        connectedCallback() {
+            this.#zoom = mediumZoom(this.querySelector("img")!, {
+                background: "#c2c2c2",
+                margin: 16,
+            });
+        }
+
+        disconnectedCallback() {
+            this.#zoom?.detach();
+        }
+    }
+
+    customElements.define("zoomable-image", ZoomableImage);
+</script>

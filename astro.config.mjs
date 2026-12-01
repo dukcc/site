@@ -6,6 +6,8 @@ import svelte from "@astrojs/svelte";
 
 import icon from "astro-icon";
 
+import mdx from "@astrojs/mdx";
+
 // https://astro.build/config
 export default defineConfig({
     vite: {
@@ -24,5 +26,5 @@ export default defineConfig({
         },
     ],
 
-    integrations: [svelte(), icon()],
+    integrations: [svelte(), icon(), mdx()],
 });

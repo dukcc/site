@@ -13,5 +13,4 @@ The correct capitalization for the brand is `Jcbdkc`. If you are curious, that n
 - [x] /meows navigation
 - [x] formatter
 - [x] slate contact establisher 3
-- [ ] markdown image block system for writing meows
 - [ ] mobile
