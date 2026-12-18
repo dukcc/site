@@ -14,7 +14,7 @@ const { title } = Astro.props;
         <Font cssVariable="--font-cossette" />
         <Font cssVariable="--font-cossette-titre" />
     </head>
-    <body class="bg-bg overflow-x-hidden p-2 pt-64 flex flex-col items-center gap-32">
+    <body class="bg-bg overflow-x-hidden p-2 pt-64 max-[1200px]:pt-2 flex flex-col items-center gap-32">
         <slot />
     </body>
 </html>

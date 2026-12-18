@@ -1,9 +1,12 @@
 ---
 import { Icon } from "astro-icon/components";
+interface Props {
+    author?: string;
+}
 const { author } = Astro.props;
 ---
 
-<div class="bg-mic p-8 text-black flex flex-col gap-3">
+<div class="bg-mic p-8 text-black flex flex-col gap-3 rounded-xl not-prose">
     <slot />
     <div class="flex items-center gap-2 h-9">
         <Icon name="qoute" size={36} />

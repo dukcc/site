@@ -3,7 +3,6 @@ import Layout from "~/layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
 import JcbdkcLogomark from "~/components/logos/JcbdkcLogomark.astro";
 import Prose from "~/components/Prose.astro";
-import MeowIcons from "~/components/logos/MeowIcons.astro";
 import { Icon } from "astro-icon/components";
 
 export async function getStaticPaths() {
@@ -27,7 +26,7 @@ const nextItem = posts[targetIndex - 1];
 ---
 
 <Layout title={post.data.title}>
-    <section class="max-w-5xl flex flex-col gap-2">
+    <section class="max-w-5xl w-full min-w-0 flex flex-col gap-2">
         <div class="flex justify-between">
             <a
                 href="/"
@@ -44,7 +43,7 @@ const nextItem = posts[targetIndex - 1];
                     >
                         <Icon name="chevron-w" />
                         <p>prev</p>
-                        <MeowIcons icon={previousItem.data.icon} />
+                        <Icon name={previousItem.data.icon} />
                     </a>
                 )}
                 {nextItem && (
@@ -52,14 +51,14 @@ const nextItem = posts[targetIndex - 1];
                         href={`/meows/${nextItem.id}`}
                         class="bg-mic h-11 flex items-center justify-center pr-2.5 px-4 gap-2 rounded-lg hover:shadow-wow active:scale-95 active:shadow-none duration-150"
                     >
-                        <MeowIcons icon={nextItem.data.icon} />
+                        <Icon name={nextItem.data.icon} />
                         <p>next</p>
                         <Icon name="chevron-w" class="rotate-180" />
                     </a>
                 )}
             </div>
         </div>
-        <div class="w-full rounded-lg bg-boo text-white flex flex-col p-16 gap-16">
+        <div class="w-full rounded-lg bg-boo text-white flex flex-col p-16 max-[800px]:p-4 gap-16">
             <div class="flex flex-col gap-2 items-end">
                 <div class="flex items-center gap-0">
                     <div class="size-17.5 bg-wow rounded-14 flex items-center justify-center">
@@ -67,13 +66,13 @@ const nextItem = posts[targetIndex - 1];
                     </div>
                     <div class="w-3 h-6 bg-[#b8b8b8]"></div>
                     <div class="size-17.5 bg-wow rounded-14 flex items-center justify-center">
-                        <MeowIcons
+                        <Icon
                             class="size-11 text-black"
-                            icon={post.data.icon}
+                            name={post.data.icon}
                         />
                     </div>
                 </div>
-                <h1 class="font-titre font-bold text-9xl bg-clip-text text-transparent bg-linear-to-b from-white to-[#999]">
+                <h1 class="font-titre font-bold text-9xl max-[600px]:text-7xl max-[400px]:text-5xl bg-clip-text text-transparent bg-linear-to-b from-white to-[#999]">
                     {post.data.title}
                 </h1>
             </div>

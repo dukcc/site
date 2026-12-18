@@ -21,3 +21,6 @@
     --font-sans: var(--font-cossette);
     --font-titre: var(--font-cossette-titre);
 }
+.medium-zoom-image--opened {
+    object-fit: contain;
+}

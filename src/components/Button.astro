@@ -1,0 +1,26 @@
+---
+import { Icon } from "astro-icon/components";
+interface Props {
+    label: string;
+    href?: string;
+}
+const { label, href } = Astro.props;
+---
+
+{href ? (
+    <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="no-underline not-prose"
+    >
+        <button class="bg-mic text-black h-11 flex gap-1.5 pl-4 pr-2.5 rounded-lg no-underline hover:shadow-wow active:scale-95 active:shadow-none duration-150 cursor-pointer items-center justify-center">
+            {label}
+            <Icon name="arrow-up-right" />
+        </button>
+    </a>
+) : (
+    <button class="not-prose bg-mic text-black h-11 flex gap-1.5 pl-4 pr-2.5 rounded-lg no-underline hover:shadow-wow active:scale-95 active:shadow-none duration-150 cursor-pointer items-center justify-center">
+        {label}
+    </button>
+)}

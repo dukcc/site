@@ -3,17 +3,25 @@ import { Image } from "astro:assets";
 import type { ComponentProps } from "astro/types";
 import "medium-zoom/dist/style.css";
 
-type Props = ComponentProps<typeof Image>;
+type Props = ComponentProps<typeof Image> & {
+    zoomSrc?: string;
+};
 
-const { ...props } = Astro.props;
+const { zoomSrc, ...props } = Astro.props;
 ---
 
 <zoomable-image>
-    <Image width={512} height={512} {...props} />
+    <Image
+        class="not-prose"
+        quality={"mid"}
+        densities={[1]}
+        data-zoom-src={zoomSrc}
+        {...props}
+    />
 </zoomable-image>
 
 <script>
-    import mediumZoom, { type Zoom } from "medium-zoom/dist/pure";
+    import mediumZoom, { type Zoom } from "medium-zoom";
 
     class ZoomableImage extends HTMLElement {
         #zoom: Zoom | undefined;
@@ -30,5 +38,7 @@ const { ...props } = Astro.props;
         }
     }
 
-    customElements.define("zoomable-image", ZoomableImage);
+    if (!customElements.get("zoomable-image")) {
+        customElements.define("zoomable-image", ZoomableImage);
+    }
 </script>

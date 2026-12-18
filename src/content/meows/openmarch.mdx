@@ -1,20 +1,39 @@
 ---
 title: OpenMarch
-description: Fictional science institute story studying antimatter, how the design and art was made
+description: Drill writing app for marching arts, how I established a visual identity and design system to use consistently
 icon: openmarch
-date: 2026-11-29
+date: 2026-12-04
 ---
 
-
 import ZoomableImage from "~/components/ui/ZoomableImage.astro";
-import pfp from "~/assets/pfp.png";
+import Button from "~/components/Button.astro";
+import ImgGrid from "~/components/ui/ImgGrid.astro";
 import Blockquote from '~/components/ui/Blockquote.astro';
+import Center from '~/components/ui/Center.astro';
+import AIUse from '~/components/AIUse.astro';
 
+I have been involved in the OpenMarch project since mid 2024, as the UI designer and front-end web developer. I established the visual identity of the app, creating rules and a base UI system that continues to be built upon. OpenMarch is a free and open-source drill writing app for the marching arts, the first in its industry to expand accessibility for drill writing, which has served as a huge help for various marching arts programs accross the world.
 
-# Hi guys
+The projects I have worked on with them include the editor, design system, website, web app, and mobile viewing app. The technologies I use are React, React-Native, Electron, Tailwind and Figma.
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu eros, eget tempus orci facilisis id.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at sodales sodales.
+<ImgGrid>
+<ZoomableImage src="/om/1.png" width={1920} height={1080} alt="Ocean sunset" />
+<ZoomableImage src="/om/2.png" width={1920} height={1080} alt="Ocean sunset" />
+<ZoomableImage src="/om/site.png" width={1920} height={1080} alt="Ocean sunset" />
+<ZoomableImage src="/om/otm.png" width={1920} height={1080} alt="Ocean sunset" />
+</ImgGrid>
 
-<ZoomableImage src={pfp} alt="Ocean sunset" />
+The largest project I took on was redesigning the editor layout UI and UX. We needed a user interface that was intuitive to all levels of designers, and that was flexible for new features in the future. I already implemented the new user interface style with the previous version, and now I had to craft a new layout. Following traditional creative software, I crafted an intuitive layout with tons of room for new features, and that was proven to be easy to use by new users.
 
 <Blockquote author="Alex Dumouchelle, Founder & lead developer">In the age where anyone can make a passable UI, Jacob’s work stands out for its refreshing originality and function. Over two years ago, he made the design system for OpenMarch, the foundations of which are still being heavily used today. Without Jacob’s work, OpenMarch would appear as an unremarkable tool in the larger OSS space. Thousands of people interact with his work every day and we receive constant compliments at conferences and events for how uniquely strong our UI is in an industry that often settles mediocrity.</Blockquote>
+
+The next major project was creating the OpenMarch: On The Move user interface from scratch. It is a drill viewing mobile app that students and performers use while marching a field, to view coordinates. This was my very first major mobile app design, so I took lots of time researching mobile design, taking from Apple’s design language and other mobile apps. I then created a simple interface that was not in the way, and easy to use while on the move. I also learned how to code with mobile frameworks for the first time, implementing some menus. To finish of the project, I polished up our web dashboard, and updated the website to market our new mobile app’s release.
+
+The OpenMarch project has been amazing to me and I am super grateful I stumbled upon it that random day in 2024 and decided to contribute my UI skills, making the marching arts and music space even better. I learned so much and I am grateful to be a part of this amazing team and project.
+
+<Center>
+    <Button label="OpenMarch Website" href="https://openmarch.com" />
+    <AIUse>
+    My personal AI use was minimal in each coding process. All design handcrafted.
+    </AIUse>
+</Center>
